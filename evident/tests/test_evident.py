@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-WF3 = Path(__file__).resolve().parent.parent
+SCRIPTS = Path(__file__).resolve().parent.parent
 PY = sys.executable
 
 
@@ -21,6 +21,12 @@ def sh(cwd, *args, check=True, stdin=None, env=None):
     if check and p.returncode != 0:
         raise AssertionError(f"{args} → {p.returncode}\n{p.stdout}\n{p.stderr}")
     return p
+
+
+# A tiny local web server for the service tests. http.server.HTTPServer is avoided on purpose:
+# it resolves the machine's host name while binding, which can take longer than the ready timeout on macOS.
+WEB_SERVER = ("import http.server, socketserver, sys; "
+              "socketserver.TCPServer(('127.0.0.1', int(sys.argv[1])), http.server.SimpleHTTPRequestHandler).serve_forever()")
 
 
 def free_port():
@@ -59,7 +65,7 @@ class Repo:
         sh(self.root, "git", "commit", "-q", "-m", msg)
 
     def run(self, script, *args, check=False, stdin=None, env=None):
-        return sh(self.root, PY, str(WF3 / script), *args, check=check, stdin=stdin, env=env)
+        return sh(self.root, PY, str(SCRIPTS / script), *args, check=check, stdin=stdin, env=env)
 
     def close(self):
         self.tmp.cleanup()
@@ -185,7 +191,7 @@ class CheckTests(unittest.TestCase):
     def test_service_started_and_stopped(self):
         port = free_port()
         cfg = dict(BASE_CFG)
-        cfg["services"] = {"web": {"cmd": [PY, "-m", "http.server", str(port), "--bind", "127.0.0.1"],
+        cfg["services"] = {"web": {"cmd": [PY, "-c", WEB_SERVER, str(port)],
                                    "ready": {"url": f"http://127.0.0.1:{port}/", "timeout_s": 30}}}
         probe = (f"import urllib.request; urllib.request.urlopen('http://127.0.0.1:{port}/', timeout=5); "
                  "print('service ok')")
@@ -201,9 +207,10 @@ class CheckTests(unittest.TestCase):
 
     def test_port_already_in_use_fails(self):
         import http.server
+        import socketserver
         import threading
         port = free_port()
-        srv = http.server.HTTPServer(("127.0.0.1", port), http.server.SimpleHTTPRequestHandler)
+        srv = socketserver.TCPServer(("127.0.0.1", port), http.server.SimpleHTTPRequestHandler)
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         try:
             cfg = dict(BASE_CFG)
@@ -542,7 +549,7 @@ class ReviewPackTests(unittest.TestCase):
         self.assertIn("impl2", (rd / "diff" / "001.patch").read_text(encoding="utf-8"))
 
     def test_large_diff_is_split_into_readable_parts(self):
-        sys.path.insert(0, str(WF3))
+        sys.path.insert(0, str(SCRIPTS))
         import review_pack
         big = "".join(f"line {i} " + "x" * 40 + "\n" for i in range(3000))  # about 150KB in a single hunk
         (self.r.root / "src" / "한글 큰파일.txt").write_text(big, encoding="utf-8", newline="\n")
@@ -576,7 +583,7 @@ class ReviewPackTests(unittest.TestCase):
 
 class ForbiddenMatchTests(unittest.TestCase):
     def test_word_boundary_matching(self):
-        sys.path.insert(0, str(WF3))
+        sys.path.insert(0, str(SCRIPTS))
         import codex_dev
         cmds = ["with patch.dict(os.environ, X=1)", "echo process.env_x", "cat .env", "type .env.local",
                 "cat C:/k/service-key.json", "cat myservice-key.json"]
@@ -672,7 +679,7 @@ class GuardHookTests(unittest.TestCase):
 
     def hook(self, payload):
         payload.setdefault("cwd", str(self.r.root))
-        return sh(self.r.root, PY, str(WF3 / "hooks" / "guard_implementer.py"), check=False,
+        return sh(self.r.root, PY, str(SCRIPTS / "hooks" / "guard_implementer.py"), check=False,
                   stdin=json.dumps(payload))
 
     def test_blocks_git_writes(self):
@@ -744,7 +751,7 @@ class MainGuardTests(unittest.TestCase):
 
     def hook(self, cmd, tool="Bash"):
         payload = {"tool_name": tool, "tool_input": {"command": cmd}, "cwd": str(self.r.root)}
-        return sh(self.r.root, PY, str(WF3 / "hooks" / "guard_main.py"), check=False, stdin=json.dumps(payload))
+        return sh(self.r.root, PY, str(SCRIPTS / "hooks" / "guard_main.py"), check=False, stdin=json.dumps(payload))
 
     def test_blocks_configured_git_commands_in_any_form(self):
         for cmd in ["git push", "git -C . push origin main", 'bash -c "git push"', "cmd /c git push",
@@ -787,13 +794,13 @@ class KoreanPathTests(unittest.TestCase):
     def test_hook_blocks_protected_path(self):
         payload = {"tool_name": "Edit", "tool_input": {"file_path": str(self.r.root / "tests" / "t1.txt")},
                    "cwd": str(self.r.root)}
-        p = sh(self.r.root, PY, str(WF3 / "hooks" / "guard_implementer.py"), check=False, stdin=json.dumps(payload))
+        p = sh(self.r.root, PY, str(SCRIPTS / "hooks" / "guard_implementer.py"), check=False, stdin=json.dumps(payload))
         self.assertEqual(p.returncode, 2, p.stderr)
 
 
 class CommonTests(unittest.TestCase):
     def test_glob(self):
-        sys.path.insert(0, str(WF3))
+        sys.path.insert(0, str(SCRIPTS))
         import wfcommon as wc
         pats = ["src/test/**", "**/*.test.*", "frontend/vite.config.*", "build.gradle"]
         self.assertTrue(wc.match_any("src/test/java/a/B.java", pats))
@@ -851,9 +858,13 @@ class InitTests(unittest.TestCase):
     def test_copied_scripts_run_from_the_project(self):
         self.init("apply", "--scripts")
         self.r.commit("chore: workflow scripts")
-        p = sh(self.r.root, PY, ".claude/evident/check.py", check=False)
+        # Run the way a user does, without PYTHONDONTWRITEBYTECODE: the scripts themselves must not leave
+        # a __pycache__ in the project, or the working tree is dirty and the check is invalid.
+        plain = {k: v for k, v in os.environ.items() if k != "PYTHONDONTWRITEBYTECODE"}
+        p = sh(self.r.root, PY, ".claude/evident/check.py", check=False, env=plain)
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         self.assertIn("result: PASS", p.stdout)
+        self.assertEqual(list((self.r.root / ".claude").rglob("__pycache__")), [])
         own = json.loads(sh(self.r.root, PY, ".claude/evident/init.py", "status", env=self.env).stdout)
         self.assertEqual(own["scripts"]["state"], "current")
         self.assertIn("kept", sh(self.r.root, PY, ".claude/evident/init.py", "apply", "--scripts", env=self.env).stdout)
@@ -924,7 +935,7 @@ class PluginGuardTests(unittest.TestCase):
         payload = {"tool_name": tool, "tool_input": tool_input, "cwd": str(cwd or self.r.root)}
         if agent_type:
             payload.update(agent_type=agent_type, agent_id="a1")
-        return sh(self.r.root, PY, str(WF3 / "hooks" / "plugin_guard.py"), check=False, stdin=json.dumps(payload))
+        return sh(self.r.root, PY, str(SCRIPTS / "hooks" / "plugin_guard.py"), check=False, stdin=json.dumps(payload))
 
     def test_implementer_subagent_cannot_commit_or_edit_protected_paths(self):
         p = self.hook("Bash", {"command": "git -C . commit -m x"}, "evident:implementer")
@@ -951,12 +962,12 @@ class PluginGuardTests(unittest.TestCase):
             self.assertEqual(self.hook("Bash", {"command": "git push"}, cwd=d).returncode, 0)
             sh(d, "git", "init", "-q")
             self.assertEqual(self.hook("Bash", {"command": "git push"}, cwd=d).returncode, 0)
-        self.assertEqual(sh(self.r.root, PY, str(WF3 / "hooks" / "plugin_guard.py"), check=False, stdin="not json").returncode, 0)
+        self.assertEqual(sh(self.r.root, PY, str(SCRIPTS / "hooks" / "plugin_guard.py"), check=False, stdin="not json").returncode, 0)
 
 
 class PluginLayoutTests(unittest.TestCase):
     """The plugin files Claude Code reads: manifest, marketplace entry, hook registration, skills, agents."""
-    ROOT = WF3.parent
+    ROOT = SCRIPTS.parent
 
     def test_manifest_and_marketplace(self):
         manifest = json.loads((self.ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))

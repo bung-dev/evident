@@ -12,6 +12,8 @@ import os
 import sys
 from pathlib import Path
 
+# No __pycache__ next to the scripts: an untracked file in the project would make the working tree dirty.
+sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import guard_implementer as guard  # noqa: E402
