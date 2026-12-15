@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title>Evident: your coding agent says the tests pass. Evident makes it prove it.</title>
+  <defs>
+    <radialGradient id="glow" cx="12%" cy="18%" r="75%">
+      <stop offset="0" stop-color="#17301F"/>
+      <stop offset="1" stop-color="#0D1117"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+  <g transform="translate(166 172) scale(1.75) translate(-64 -58)" fill="none" stroke="#3FB950">
+    <circle cx="64" cy="58" r="40" stroke-width="7"/>
+    <circle cx="64" cy="58" r="29" stroke-width="2" stroke-dasharray="3 5"/>
+    <path d="M46 59l12 12 24-27" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="268" y="212" font-size="124" font-weight="800" letter-spacing="-4" fill="#F0F6FC">evident</text>
+  <text x="96" y="340" font-size="46" font-weight="600" fill="#F0F6FC">Your coding agent says the tests pass.</text>
+  <text x="96" y="402" font-size="46" font-weight="800" fill="#3FB950">Evident makes it prove it.</text>
+  <g font-size="24" font-weight="600" fill="#C9D1D9" text-anchor="middle">
+    <rect x="96" y="452" width="170" height="52" rx="26" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+    <text x="181" y="486">Red first</text>
+    <rect x="282" y="452" width="208" height="52" rx="26" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+    <text x="386" y="486">Tests locked</text>
+    <rect x="506" y="452" width="340" height="52" rx="26" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+    <text x="676" y="486">Green pinned to a commit</text>
+    <rect x="862" y="452" width="278" height="52" rx="26" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+    <text x="1001" y="486">Independent review</text>
+  </g>
+  <text x="96" y="572" font-size="25" font-weight="500" fill="#9198A1">Evidence-first workflow plugin for Claude Code</text>
+  <text x="1184" y="572" font-size="25" font-weight="600" fill="#9198A1" text-anchor="end">github.com/bung-dev/evident</text>
+</svg>

@@ -302,13 +302,14 @@ I would rather you know this before you rely on it.
   - The hook blocked `git -C . push` in the main session.
   - The hook blocked a `git commit` attempted inside the implementer subagent, and no commit was created. This was observed before the plugin got its current name; after the rename the subagent declined to attempt the commit at all, so the hook was re-checked by feeding it the same input directly.
   - `/evident:init` ran and set the repository up.
-- **Not done yet**: installing from a GitHub marketplace, an interactive session, and a full `/evident:change` → `/evident:build` → `/evident:finish` run with these English texts.
+- **Install from GitHub**: `claude plugin install evident@evident` from the `bung-dev/evident` marketplace installed the current commit (2026-12-15, while the repository was still private).
+- **Not done yet**: an interactive session, and a full `/evident:change` → `/evident:build` → `/evident:finish` run with these English texts.
 - **Real use**: Evident is the English edition of a workflow I use daily in Korean. That original has been through one real change on a production codebase and through every track in throwaway repositories, including a real Codex call.
 
 ### Roadmap
 
 - A measured comparison: planted defects caught with and without Evident
-- Marketplace install verified end to end
+- A full change → build → finish run from a marketplace install
 
 ## Contributing
 
