@@ -7,11 +7,15 @@
 
 <h3 align="center">Your coding agent says the tests pass. Evident makes it prove it.</h3>
 
+<p align="center">A Claude Code plugin for test-driven development with AI coding agents.<br>
+A script runs the tests, locks them against the implementer, and pins the result to a commit. Works with Claude and Codex.</p>
+
 <p align="center">
   <img src="https://img.shields.io/badge/Claude_Code-plugin-D97757" alt="Claude Code plugin">
   <img src="https://img.shields.io/badge/implementer-Claude_or_Codex-6E56CF" alt="Implementer: Claude or Codex">
   <img src="https://img.shields.io/badge/python-3.10%2B-3776AB" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/dependencies-none-2DA44E" alt="No dependencies">
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555" alt="Windows, macOS, Linux">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <a href="https://github.com/bung-dev/evident/actions/workflows/tests.yml"><img src="https://github.com/bung-dev/evident/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
   <a href="https://github.com/bung-dev/evident/stargazers"><img src="https://img.shields.io/github/stars/bung-dev/evident?style=flat" alt="GitHub stars"></a>
@@ -20,10 +24,11 @@
 <p align="center">English · <a href="README.ko.md">한국어</a></p>
 
 <p align="center">
-  <a href="#install">Install</a> ·
+  <a href="#quick-start">Quick start</a> ·
   <a href="#try-it-without-installing">Try it</a> ·
   <a href="#what-it-catches">What it catches</a> ·
   <a href="#how-it-works">How it works</a> ·
+  <a href="#how-it-compares">Compare</a> ·
   <a href="#faq">FAQ</a> ·
   <a href="#status">Status</a>
 </p>
@@ -36,21 +41,40 @@ Evident is a Claude Code plugin for building real services with an agent. It has
 
 <p align="center"><sub>Output of <code>python examples/demo.py</code>, shortened. It is not a mock-up: <a href="#try-it-without-installing">run it yourself</a>.</sub></p>
 
-## Install
+| Red first | Tests are locked | Green is pinned | Review is independent |
+|---|---|---|---|
+| A script runs your new test before any code exists. If it passes, implementation does not start. | The implementer cannot edit tests or commit. A hook blocks it, and a before/after comparison catches the rest. | `check.py --verify` passes only for the exact commit you are about to merge. | A read-only reviewer works from files, not the conversation, and has to read the whole diff. |
 
-In Claude Code:
+## Quick start
+
+**1. Install the plugin**, in Claude Code:
 
 ```
 /plugin install evident --marketplace bung-dev/evident
 ```
 
-Then, in the project you want to use it in:
+**2. Set up a project**, once per repository:
 
 ```
 /evident:init
 ```
 
-That is all. `/evident:init` reads your repository, drafts the config (your test and build commands, protected paths), copies the check scripts into `.claude/evident/`, and adds a short section to `CLAUDE.md`. It shows each change before making it.
+`/evident:init` reads your repository, drafts the config (your test and build commands, protected paths), copies the check scripts into `.claude/evident/`, and adds a short section to `CLAUDE.md`. It shows each change before making it.
+
+**3. Ask for a change:**
+
+```
+/evident:change add CSV export to the orders page
+```
+
+Claude sizes the work, researches the code, interviews you about the decisions that are yours, and writes a spec. A small fix is finished right there. For a feature, after you approve the spec, open a new session:
+
+```
+/evident:build changes/<id>
+/evident:finish changes/<id>
+```
+
+Everything a change produced (spec, decisions, check output, review, merge record) is in `changes/<id>/`. Your project can be in any language: a check is any command you configure, such as `npm test`, `pytest`, `cargo test`, `go test` or `gradlew check`.
 
 <details>
 <summary>Other ways to install</summary>
@@ -147,20 +171,7 @@ This compares approaches, not specific projects. Evident borrows a lot from them
 | Review | Same context | Often the same context | Separate read-only subagent that works from files |
 | Works without the agent | n/a | No | Yes. The scripts are plain Python in your repo |
 
-## Using it
-
-```
-/evident:change add CSV export to the orders page
-```
-
-Claude picks the track, researches the code, interviews you, and writes the spec. After you approve it, in a new session:
-
-```
-/evident:build changes/<id>
-/evident:finish changes/<id>
-```
-
-Everything a change produced (spec, decisions, check output, review, merge record) is in `changes/<id>/`.
+## Reference
 
 <details>
 <summary><b>Configuration</b> (<code>.claude/evident.json</code>)</summary>
@@ -314,7 +325,19 @@ The tests take a few minutes; each one creates its own temporary repository.
 - [`mattpocock/skills`](https://github.com/mattpocock/skills) for the interview, diagnosis and prototype skills Evident can call.
 - Spec-driven and test-driven development, which Evident does not replace. It checks that they happened.
 
+## Spread the word
+
 If Evident caught something for you, a star helps other people find it.
+
+<p>
+  <a href="https://github.com/bung-dev/evident/stargazers"><img src="https://img.shields.io/badge/Star_on_GitHub-181717?logo=github&amp;logoColor=white" alt="Star on GitHub"></a>
+  <a href="https://twitter.com/intent/tweet?text=Your%20coding%20agent%20says%20the%20tests%20pass.%20Evident%20makes%20it%20prove%20it.&amp;url=https%3A%2F%2Fgithub.com%2Fbung-dev%2Fevident"><img src="https://img.shields.io/badge/Share_on_X-000000?logo=x&amp;logoColor=white" alt="Share on X"></a>
+  <a href="https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Fbung-dev%2Fevident&amp;title=Your%20coding%20agent%20says%20the%20tests%20pass.%20Evident%20makes%20it%20prove%20it."><img src="https://img.shields.io/badge/Share_on_Reddit-FF4500?logo=reddit&amp;logoColor=white" alt="Share on Reddit"></a>
+  <a href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fbung-dev%2Fevident&amp;t=Your%20coding%20agent%20says%20the%20tests%20pass.%20Evident%20makes%20it%20prove%20it."><img src="https://img.shields.io/badge/Share_on_Hacker_News-F0652F?logo=ycombinator&amp;logoColor=white" alt="Share on Hacker News"></a>
+  <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fbung-dev%2Fevident"><img src="https://img.shields.io/badge/Share_on_LinkedIn-0A66C2" alt="Share on LinkedIn"></a>
+</p>
+
+<sub><b>Topics:</b> <a href="https://github.com/topics/claude-code">claude-code</a> · <a href="https://github.com/topics/claude-code-plugin">claude-code-plugin</a> · <a href="https://github.com/topics/claude-code-plugins">claude-code-plugins</a> · <a href="https://github.com/topics/claude-code-skills">claude-code-skills</a> · <a href="https://github.com/topics/claude-skills">claude-skills</a> · <a href="https://github.com/topics/claude-code-hooks">claude-code-hooks</a> · <a href="https://github.com/topics/agent-skills">agent-skills</a> · <a href="https://github.com/topics/ai-agents">ai-agents</a> · <a href="https://github.com/topics/coding-agents">coding-agents</a> · <a href="https://github.com/topics/agentic-coding">agentic-coding</a> · <a href="https://github.com/topics/ai-coding">ai-coding</a> · <a href="https://github.com/topics/vibe-coding">vibe-coding</a> · <a href="https://github.com/topics/claude">claude</a> · <a href="https://github.com/topics/anthropic">anthropic</a> · <a href="https://github.com/topics/codex">codex</a> · <a href="https://github.com/topics/tdd">tdd</a> · <a href="https://github.com/topics/test-driven-development">test-driven-development</a> · <a href="https://github.com/topics/spec-driven-development">spec-driven-development</a> · <a href="https://github.com/topics/code-review">code-review</a> · <a href="https://github.com/topics/developer-tools">developer-tools</a></sub>
 
 ## License
 

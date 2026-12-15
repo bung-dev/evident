@@ -7,6 +7,9 @@
 
 <h3 align="center">에이전트가 "테스트 통과했습니다"라고 말합니다. Evident는 그것을 증명하게 합니다.</h3>
 
+<p align="center">AI 코딩 에이전트와 테스트 주도로 개발하기 위한 Claude Code 플러그인입니다.<br>
+스크립트가 테스트를 돌리고, 구현 담당이 테스트를 못 고치게 잠그고, 결과를 커밋에 묶습니다. Claude와 Codex를 함께 씁니다.</p>
+
 <p align="center"><a href="README.md">English</a> · 한국어</p>
 
 <p align="center">
@@ -40,6 +43,19 @@ Claude Code에서 실행합니다.
 ```
 
 이것으로 끝입니다. `/evident:init`은 저장소를 읽어 설정 초안(테스트·빌드 명령, 보호 경로)을 만들고, 검사 스크립트를 `.claude/evident/`에 복사하고, `CLAUDE.md`에 짧은 문단을 넣습니다. 바꾸기 전에 무엇을 바꿀지 먼저 보여 줍니다.
+
+이제 하려는 일을 요청합니다.
+
+```
+/evident:change 주문 화면에 CSV 내보내기를 추가해줘
+```
+
+Claude가 작업 크기를 판정하고, 코드를 조사하고, 사람이 정할 것만 물은 뒤 명세를 씁니다. 작은 수정은 여기서 끝납니다. 기능이면 명세를 승인한 뒤 새 세션에서 이어 갑니다.
+
+```
+/evident:build changes/<id>
+/evident:finish changes/<id>
+```
 
 ## 설치 없이 돌려 보기
 
@@ -132,6 +148,20 @@ python evident/examples/demo.py
 - **알려진 한계**: hook은 스크립트 안에서 부른 git이나 셸 리다이렉션으로 바꾼 파일을 보지 못합니다. 그래서 `impl_check.py end`가 구현 전후의 저장소를 비교해 최종 판정을 합니다.
 
 설정 항목, 모델과 effort, FAQ, 문제 해결은 [영어 README](README.md)에 있습니다.
+
+## 알리기
+
+Evident가 무언가를 잡아 줬다면, 별 하나가 다른 사람이 이 저장소를 찾는 데 도움이 됩니다.
+
+<p>
+  <a href="https://github.com/bung-dev/evident/stargazers"><img src="https://img.shields.io/badge/Star_on_GitHub-181717?logo=github&amp;logoColor=white" alt="GitHub에서 별 주기"></a>
+  <a href="https://twitter.com/intent/tweet?text=Your%20coding%20agent%20says%20the%20tests%20pass.%20Evident%20makes%20it%20prove%20it.&amp;url=https%3A%2F%2Fgithub.com%2Fbung-dev%2Fevident"><img src="https://img.shields.io/badge/Share_on_X-000000?logo=x&amp;logoColor=white" alt="X에 공유"></a>
+  <a href="https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Fbung-dev%2Fevident&amp;title=Your%20coding%20agent%20says%20the%20tests%20pass.%20Evident%20makes%20it%20prove%20it."><img src="https://img.shields.io/badge/Share_on_Reddit-FF4500?logo=reddit&amp;logoColor=white" alt="Reddit에 공유"></a>
+  <a href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fbung-dev%2Fevident&amp;t=Your%20coding%20agent%20says%20the%20tests%20pass.%20Evident%20makes%20it%20prove%20it."><img src="https://img.shields.io/badge/Share_on_Hacker_News-F0652F?logo=ycombinator&amp;logoColor=white" alt="Hacker News에 공유"></a>
+  <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fbung-dev%2Fevident"><img src="https://img.shields.io/badge/Share_on_LinkedIn-0A66C2" alt="LinkedIn에 공유"></a>
+</p>
+
+<sub><b>토픽:</b> <a href="https://github.com/topics/claude-code">claude-code</a> · <a href="https://github.com/topics/claude-code-plugin">claude-code-plugin</a> · <a href="https://github.com/topics/claude-code-plugins">claude-code-plugins</a> · <a href="https://github.com/topics/claude-code-skills">claude-code-skills</a> · <a href="https://github.com/topics/claude-skills">claude-skills</a> · <a href="https://github.com/topics/claude-code-hooks">claude-code-hooks</a> · <a href="https://github.com/topics/agent-skills">agent-skills</a> · <a href="https://github.com/topics/ai-agents">ai-agents</a> · <a href="https://github.com/topics/coding-agents">coding-agents</a> · <a href="https://github.com/topics/agentic-coding">agentic-coding</a> · <a href="https://github.com/topics/ai-coding">ai-coding</a> · <a href="https://github.com/topics/vibe-coding">vibe-coding</a> · <a href="https://github.com/topics/claude">claude</a> · <a href="https://github.com/topics/anthropic">anthropic</a> · <a href="https://github.com/topics/codex">codex</a> · <a href="https://github.com/topics/tdd">tdd</a> · <a href="https://github.com/topics/test-driven-development">test-driven-development</a> · <a href="https://github.com/topics/spec-driven-development">spec-driven-development</a> · <a href="https://github.com/topics/code-review">code-review</a> · <a href="https://github.com/topics/developer-tools">developer-tools</a></sub>
 
 ## 라이선스
 

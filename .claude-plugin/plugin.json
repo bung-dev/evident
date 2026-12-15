@@ -4,13 +4,21 @@
   "description": "Evidence-first development workflow for Claude Code: a script writes the check results, tests are committed before the code and locked against the implementer, and the reviewer has to read the whole diff.",
   "license": "MIT",
   "keywords": [
-    "workflow",
+    "claude-code",
+    "claude-code-plugin",
+    "agent-skills",
+    "ai-agents",
+    "coding-agents",
     "tdd",
+    "test-driven-development",
     "testing",
+    "verification",
     "code-review",
     "subagents",
+    "hooks",
     "codex",
-    "spec-driven"
+    "spec-driven-development",
+    "workflow"
   ],
   "author": {
     "name": "bung-dev"

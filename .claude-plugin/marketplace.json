@@ -9,7 +9,24 @@
       "name": "evident",
       "source": "./",
       "version": "0.1.0",
-      "description": "Evidence-first development workflow: script-written check results, tests first and locked, independent review."
+      "description": "Evidence-first development workflow: script-written check results, tests first and locked, independent review.",
+      "category": "development",
+      "keywords": [
+        "tdd",
+        "testing",
+        "verification",
+        "code-review",
+        "subagents",
+        "hooks",
+        "codex",
+        "workflow"
+      ],
+      "tags": [
+        "tdd",
+        "testing",
+        "code-review",
+        "workflow"
+      ]
     }
   ]
 }
