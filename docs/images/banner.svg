@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title>Evident: evidence-first workflow for Claude Code</title>
+  <defs>
+    <radialGradient id="glow" cx="30%" cy="20%" r="80%">
+      <stop offset="0" stop-color="#17301F"/>
+      <stop offset="1" stop-color="#0D1117"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="1278" height="318" rx="28" fill="url(#glow)" stroke="#30363D" stroke-width="2"/>
+  <g transform="translate(418 138) scale(1.6) translate(-64 -58)" fill="none" stroke="#3FB950">
+    <circle cx="64" cy="58" r="40" stroke-width="7"/>
+    <circle cx="64" cy="58" r="29" stroke-width="2" stroke-dasharray="3 5"/>
+    <path d="M46 59l12 12 24-27" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="514" y="174" font-size="112" font-weight="800" letter-spacing="-3" fill="#F0F6FC">evident</text>
+  <text x="640" y="266" font-size="21" font-weight="600" letter-spacing="5" fill="#9198A1" text-anchor="middle">EVIDENCE-FIRST WORKFLOW FOR CLAUDE CODE</text>
+</svg>

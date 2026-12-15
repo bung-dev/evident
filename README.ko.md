@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/wordmark-dark.svg">
-    <img src="docs/images/wordmark-light.svg" alt="Evident" width="440">
-  </picture>
+  <img src="docs/images/banner.png" alt="Evident: evidence-first workflow for Claude Code" width="760">
 </p>
 
 <h3 align="center">에이전트가 "테스트 통과했습니다"라고 말합니다. Evident는 그것을 증명하게 합니다.</h3>

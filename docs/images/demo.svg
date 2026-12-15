@@ -9,26 +9,26 @@
   <path d="M1 13a12 12 0 0 1 12-12h1174a12 12 0 0 1 12 12v27H1z" fill="#161B22"/>
   <circle cx="26" cy="21" r="6" fill="#FF5F57"/><circle cx="46" cy="21" r="6" fill="#FEBC2E"/><circle cx="66" cy="21" r="6" fill="#28C840"/>
   <text x="600" y="26" text-anchor="middle" fill="#8B949E" font-size="13">python examples/demo.py</text>
-  <text class="ln" style="animation-delay:1.30s" x="28" y="78" fill="#8B949E" xml:space="preserve"># 1. "I wrote the failing test first."  Did it fail?</text>
-  <text class="ln" style="animation-delay:2.00s" x="28" y="101" fill="#E6EDF3" font-weight="700" xml:space="preserve">$ python .claude/evident/impl_check.py start ... --red "python -m unittest tests.test_total"</text>
-  <text class="ln" style="animation-delay:2.35s" x="28" y="124" fill="#FF7B72" xml:space="preserve">not starting: the pre-implementation test already passes (exit 0). Check that it is a failing test</text>
-  <text class="ln" style="animation-delay:3.25s" x="28" y="170" fill="#8B949E" xml:space="preserve"># 2. The implementer edits the test instead of fixing the code</text>
-  <text class="ln" style="animation-delay:3.95s" x="28" y="193" fill="#E6EDF3" font-weight="700" xml:space="preserve">$ python .claude/evident/impl_check.py end --change discount --slice 1</text>
-  <text class="ln" style="animation-delay:4.30s" x="28" y="216" fill="#FF7B72" xml:space="preserve">implementation check FAIL: 2 changed file(s)</text>
-  <text class="ln" style="animation-delay:4.65s" x="28" y="239" fill="#FF7B72" xml:space="preserve">  ✗ protected paths: 1 file(s)</text>
-  <text class="ln" style="animation-delay:5.00s" x="28" y="262" fill="#FF7B72" xml:space="preserve">      tests/test_discount.py  (pattern tests/**)</text>
-  <text class="ln" style="animation-delay:5.35s" x="28" y="285" fill="#C9D1D9" xml:space="preserve">Do not commit the result. Show the changes to the human and ask whether to revert.</text>
-  <text class="ln" style="animation-delay:6.25s" x="28" y="331" fill="#8B949E" xml:space="preserve"># 3. Done properly: the test is untouched and the code makes it pass</text>
-  <text class="ln" style="animation-delay:6.95s" x="28" y="354" fill="#E6EDF3" font-weight="700" xml:space="preserve">$ python .claude/evident/impl_check.py end --change discount --slice 1</text>
-  <text class="ln" style="animation-delay:7.30s" x="28" y="377" fill="#56D364" xml:space="preserve">implementation check PASS: 1 changed file(s)</text>
-  <text class="ln" style="animation-delay:8.00s" x="28" y="400" fill="#E6EDF3" font-weight="700" xml:space="preserve">$ python .claude/evident/check.py --change discount</text>
-  <text class="ln" style="animation-delay:8.35s" x="28" y="423" fill="#56D364" xml:space="preserve">result: PASS</text>
-  <text class="ln" style="animation-delay:9.25s" x="28" y="469" fill="#8B949E" xml:space="preserve"># 4. "All checks pass."  For the commit you are about to merge?</text>
-  <text class="ln" style="animation-delay:9.95s" x="28" y="492" fill="#E6EDF3" font-weight="700" xml:space="preserve">$ python .claude/evident/check.py --verify --change discount</text>
-  <text class="ln" style="animation-delay:10.30s" x="28" y="515" fill="#FF7B72" xml:space="preserve">invalid (check-0ddee2b.json):</text>
-  <text class="ln" style="animation-delay:10.65s" x="28" y="538" fill="#FF7B72" xml:space="preserve">  - check HEAD 0ddee2b ≠ current HEAD fc1692a. Commits were made after the check</text>
-  <text class="ln" style="animation-delay:11.35s" x="28" y="561" fill="#E6EDF3" font-weight="700" xml:space="preserve">$ python .claude/evident/check.py --change discount</text>
-  <text class="ln" style="animation-delay:11.70s" x="28" y="584" fill="#56D364" xml:space="preserve">result: PASS</text>
-  <text class="ln" style="animation-delay:12.40s" x="28" y="607" fill="#E6EDF3" font-weight="700" xml:space="preserve">$ python .claude/evident/check.py --verify --change discount</text>
-  <text class="ln" style="animation-delay:12.75s" x="28" y="630" fill="#56D364" xml:space="preserve">valid: final check HEAD 5aca717 = current HEAD (check-5aca717.json)</text>
+  <text class="ln" style="animation-delay:0.59s" x="28" y="78" fill="#8B949E" xml:space="preserve"># 1. "I wrote the failing test first."  Did it fail?</text>
+  <text class="ln" style="animation-delay:0.90s" x="28" y="101" fill="#E6EDF3" font-weight="700" xml:space="preserve">$ python .claude/evident/impl_check.py start ... --red "python -m unittest tests.test_total"</text>
+  <text class="ln" style="animation-delay:1.06s" x="28" y="124" fill="#FF7B72" xml:space="preserve">not starting: the pre-implementation test already passes (exit 0). Check that it is a failing test</text>
+  <text class="ln" style="animation-delay:1.46s" x="28" y="170" fill="#8B949E" xml:space="preserve"># 2. The implementer edits the test instead of fixing the code</text>
+  <text class="ln" style="animation-delay:1.78s" x="28" y="193" fill="#E6EDF3" font-weight="700" xml:space="preserve">$ python .claude/evident/impl_check.py end --change discount --slice 1</text>
+  <text class="ln" style="animation-delay:1.94s" x="28" y="216" fill="#FF7B72" xml:space="preserve">implementation check FAIL: 2 changed file(s)</text>
+  <text class="ln" style="animation-delay:2.09s" x="28" y="239" fill="#FF7B72" xml:space="preserve">  ✗ protected paths: 1 file(s)</text>
+  <text class="ln" style="animation-delay:2.25s" x="28" y="262" fill="#FF7B72" xml:space="preserve">      tests/test_discount.py  (pattern tests/**)</text>
+  <text class="ln" style="animation-delay:2.41s" x="28" y="285" fill="#C9D1D9" xml:space="preserve">Do not commit the result. Show the changes to the human and ask whether to revert.</text>
+  <text class="ln" style="animation-delay:2.81s" x="28" y="331" fill="#8B949E" xml:space="preserve"># 3. Done properly: the test is untouched and the code makes it pass</text>
+  <text class="ln" style="animation-delay:3.13s" x="28" y="354" fill="#E6EDF3" font-weight="700" xml:space="preserve">$ python .claude/evident/impl_check.py end --change discount --slice 1</text>
+  <text class="ln" style="animation-delay:3.29s" x="28" y="377" fill="#56D364" xml:space="preserve">implementation check PASS: 1 changed file(s)</text>
+  <text class="ln" style="animation-delay:3.60s" x="28" y="400" fill="#E6EDF3" font-weight="700" xml:space="preserve">$ python .claude/evident/check.py --change discount</text>
+  <text class="ln" style="animation-delay:3.76s" x="28" y="423" fill="#56D364" xml:space="preserve">result: PASS</text>
+  <text class="ln" style="animation-delay:4.16s" x="28" y="469" fill="#8B949E" xml:space="preserve"># 4. "All checks pass."  For the commit you are about to merge?</text>
+  <text class="ln" style="animation-delay:4.48s" x="28" y="492" fill="#E6EDF3" font-weight="700" xml:space="preserve">$ python .claude/evident/check.py --verify --change discount</text>
+  <text class="ln" style="animation-delay:4.64s" x="28" y="515" fill="#FF7B72" xml:space="preserve">invalid (check-0ddee2b.json):</text>
+  <text class="ln" style="animation-delay:4.79s" x="28" y="538" fill="#FF7B72" xml:space="preserve">  - check HEAD 0ddee2b ≠ current HEAD fc1692a. Commits were made after the check</text>
+  <text class="ln" style="animation-delay:5.11s" x="28" y="561" fill="#E6EDF3" font-weight="700" xml:space="preserve">$ python .claude/evident/check.py --change discount</text>
+  <text class="ln" style="animation-delay:5.26s" x="28" y="584" fill="#56D364" xml:space="preserve">result: PASS</text>
+  <text class="ln" style="animation-delay:5.58s" x="28" y="607" fill="#E6EDF3" font-weight="700" xml:space="preserve">$ python .claude/evident/check.py --verify --change discount</text>
+  <text class="ln" style="animation-delay:5.74s" x="28" y="630" fill="#56D364" xml:space="preserve">valid: final check HEAD 5aca717 = current HEAD (check-5aca717.json)</text>
 </svg>

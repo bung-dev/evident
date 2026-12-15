@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 132" width="560" height="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
-  <title>Evident</title>
-  <circle cx="64" cy="58" r="40" fill="none" stroke="#2DA44E" stroke-width="7"/>
-  <circle cx="64" cy="58" r="29" fill="none" stroke="#2DA44E" stroke-width="2" stroke-dasharray="3 5"/>
-  <path d="M46 59l12 12 24-27" fill="none" stroke="#2DA44E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="124" y="80" font-size="72" font-weight="800" letter-spacing="-2" fill="#F0F6FC">evident</text>
-  <text x="128" y="114" font-size="14" font-weight="600" fill="#9198A1" textLength="404" lengthAdjust="spacing">EVIDENCE-FIRST WORKFLOW FOR CLAUDE CODE</text>
-</svg>

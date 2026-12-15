@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/wordmark-dark.svg">
-    <img src="docs/images/wordmark-light.svg" alt="Evident" width="440">
-  </picture>
+  <img src="docs/images/banner.png" alt="Evident: evidence-first workflow for Claude Code" width="760">
 </p>
 
 <h3 align="center">Your coding agent says the tests pass. Evident makes it prove it.</h3>
