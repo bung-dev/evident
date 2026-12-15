@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Evident's own output, when the workflow is used on this repository
+changes/
+.check/
+
+# Local settings of coding agents and their add-ons
+.claude/settings.local.json
+.omc/
+.codex/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

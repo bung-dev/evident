@@ -1,0 +1,20 @@
+{
+  "name": "evident",
+  "version": "0.1.0",
+  "description": "Evidence-first development workflow for Claude Code: a script writes the check results, tests are committed before the code and locked against the implementer, and the reviewer has to read the whole diff.",
+  "license": "MIT",
+  "keywords": [
+    "workflow",
+    "tdd",
+    "testing",
+    "code-review",
+    "subagents",
+    "codex",
+    "spec-driven"
+  ],
+  "author": {
+    "name": "bung-dev"
+  },
+  "homepage": "https://github.com/bung-dev/evident",
+  "repository": "https://github.com/bung-dev/evident"
+}

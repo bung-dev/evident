@@ -1,0 +1,15 @@
+{
+  "name": "evident",
+  "description": "Evident: an evidence-first development workflow for Claude Code.",
+  "owner": {
+    "name": "bung-dev"
+  },
+  "plugins": [
+    {
+      "name": "evident",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Evidence-first development workflow: script-written check results, tests first and locked, independent review."
+    }
+  ]
+}

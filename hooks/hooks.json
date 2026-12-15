@@ -1,0 +1,18 @@
+{
+  "description": "evident guards: the implementer subagent cannot commit or edit protected paths; git commands listed under git_block in .claude/evident.json are left to the human.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "PY=$(command -v python || command -v python3) && exec \"$PY\" \"${CLAUDE_PLUGIN_ROOT}/evident/hooks/plugin_guard.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

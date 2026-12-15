@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>Evident: 전체 구조</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { font-size: 15px; font-weight: 700; fill: #111827; }
+    .b  { font-size: 13px; fill: #374151; }
+    .s  { font-size: 12px; fill: #4B5563; }
+    .l  { font-size: 11.5px; fill: #374151; }
+    .h  { font-size: 12px; font-weight: 700; fill: #C2410C; }
+    .pt { font-size: 13px; font-weight: 700; }
+    .ln { stroke: #4B5563; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+  </style>
+
+  <rect width="1200" height="750" fill="#FFFFFF"/>
+
+  <!-- human -->
+  <rect x="450" y="22" width="300" height="56" rx="28" fill="#2563EB"/>
+  <text x="600" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">사람</text>
+  <text x="600" y="66" text-anchor="middle" font-size="12.5" fill="#DBEAFE">요청 · 승인 · 병합</text>
+
+  <!-- skills -->
+  <rect x="40" y="110" width="1120" height="135" rx="12" fill="#EEF4FF" stroke="#5B8DEF" stroke-width="1.5"/>
+  <text x="60" y="135" class="pt" fill="#1D4ED8">스킬: 사람이 실행하는 명령 (처음 한 번은 /evident:init)</text>
+  <g>
+    <rect x="60" y="148" width="250" height="84" rx="8" fill="#FFFFFF" stroke="#5B8DEF"/>
+    <text x="185" y="172" text-anchor="middle" class="t">/evident:change</text>
+    <text x="185" y="194" text-anchor="middle" class="b">트랙 판정 · Q 트랙 전체</text>
+    <text x="185" y="214" text-anchor="middle" class="b">S 명세 승인 · E 시안</text>
+
+    <rect x="330" y="148" width="250" height="84" rx="8" fill="#FFFFFF" stroke="#5B8DEF"/>
+    <text x="455" y="172" text-anchor="middle" class="t">/evident:build</text>
+    <text x="455" y="194" text-anchor="middle" class="b">조각 단위로 구현</text>
+    <text x="455" y="214" text-anchor="middle" class="b">테스트 먼저 → 구현 → 검사</text>
+
+    <rect x="600" y="148" width="250" height="84" rx="8" fill="#FFFFFF" stroke="#5B8DEF"/>
+    <text x="725" y="172" text-anchor="middle" class="t">/evident:finish</text>
+    <text x="725" y="194" text-anchor="middle" class="b">리뷰 · 앱 실제 실행</text>
+    <text x="725" y="214" text-anchor="middle" class="b">최종 검사 · 병합 기록</text>
+
+    <rect x="870" y="148" width="270" height="84" rx="8" fill="#FFFFFF" stroke="#5B8DEF"/>
+    <text x="1005" y="172" text-anchor="middle" class="t">/evident:service</text>
+    <text x="1005" y="194" text-anchor="middle" class="b">N 트랙: 새 서비스 기반</text>
+    <text x="1005" y="214" text-anchor="middle" class="b">로드맵 · 마일스톤 마감</text>
+  </g>
+
+  <!-- delegates -->
+  <rect x="40" y="300" width="320" height="275" rx="12" fill="#EEF9F0" stroke="#4CAF72" stroke-width="1.5"/>
+  <text x="60" y="325" class="pt" fill="#15803D">맡기는 곳</text>
+  <rect x="60" y="345" width="280" height="84" rx="8" fill="#FFFFFF" stroke="#4CAF72"/>
+  <text x="200" y="369" text-anchor="middle" class="t">구현 담당</text>
+  <text x="200" y="390" text-anchor="middle" class="b">implementer 서브에이전트 또는 Codex</text>
+  <text x="200" y="412" text-anchor="middle" class="h">hook: 커밋 · 보호 경로 수정 차단</text>
+  <rect x="60" y="455" width="280" height="72" rx="8" fill="#FFFFFF" stroke="#4CAF72"/>
+  <text x="200" y="482" text-anchor="middle" class="t">리뷰어</text>
+  <text x="200" y="505" text-anchor="middle" class="b">읽기 전용 · 구현 대화를 보지 않음</text>
+  <text x="200" y="556" text-anchor="middle" class="s">구현과 리뷰는 여기에만 맡긴다</text>
+
+  <!-- main session -->
+  <rect x="450" y="360" width="300" height="150" rx="10" fill="#1F2937"/>
+  <text x="600" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">메인 세션 (Claude)</text>
+  <text x="600" y="417" text-anchor="middle" font-size="13" fill="#E5E7EB">명세 · 실패하는 테스트</text>
+  <text x="600" y="439" text-anchor="middle" font-size="13" fill="#E5E7EB">diff 확인 · 커밋</text>
+  <text x="600" y="484" text-anchor="middle" font-size="12" font-weight="700" fill="#FDBA74">hook: git_block 명령 차단</text>
+
+  <!-- scripts -->
+  <rect x="820" y="300" width="340" height="275" rx="12" fill="#FFF6E5" stroke="#E0A030" stroke-width="1.5"/>
+  <text x="840" y="325" class="pt" fill="#B45309">.claude/evident의 스크립트: 증거를 쓴다</text>
+  <g>
+    <rect x="840" y="338" width="300" height="50" rx="8" fill="#FFFFFF" stroke="#E0A030"/>
+    <text x="856" y="359" class="pt" fill="#111827">check.py</text>
+    <text x="856" y="378" class="s">검사 실행 · 결과 파일 · --verify</text>
+
+    <rect x="840" y="396" width="300" height="50" rx="8" fill="#FFFFFF" stroke="#E0A030"/>
+    <text x="856" y="417" class="pt" fill="#111827">impl_check.py</text>
+    <text x="856" y="436" class="s">구현 호출 앞뒤 검사 · 실패 기록</text>
+
+    <rect x="840" y="454" width="300" height="50" rx="8" fill="#FFFFFF" stroke="#E0A030"/>
+    <text x="856" y="475" class="pt" fill="#111827">review_pack.py</text>
+    <text x="856" y="494" class="s">리뷰 자료 · diff 조각</text>
+
+    <rect x="840" y="512" width="300" height="50" rx="8" fill="#FFFFFF" stroke="#E0A030"/>
+    <text x="856" y="533" class="pt" fill="#111827">codex_dev.py</text>
+    <text x="856" y="552" class="s">Codex 호출 · 실제 모델 기록</text>
+  </g>
+
+  <!-- records and config -->
+  <rect x="40" y="615" width="320" height="84" rx="10" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="200" y="640" text-anchor="middle" class="t">병합 기록</text>
+  <text x="200" y="662" text-anchor="middle" class="b">PR 본문 또는 병합 커밋 메시지</text>
+  <text x="200" y="682" text-anchor="middle" class="s">실패와 미확인은 그대로 적는다</text>
+
+  <rect x="450" y="615" width="300" height="84" rx="10" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="600" y="640" text-anchor="middle" class="t">changes/&lt;ID&gt;/ (로컬 기록)</text>
+  <text x="600" y="662" text-anchor="middle" class="b">spec.md · log.md · impl/ · review/</text>
+  <text x="600" y="682" text-anchor="middle" class="s">검사 결과 파일</text>
+
+  <rect x="820" y="615" width="340" height="84" rx="10" fill="#F4EEFF" stroke="#8B6FD6" stroke-width="1.5"/>
+  <text x="990" y="640" text-anchor="middle" class="t">.claude/evident.json</text>
+  <text x="990" y="662" text-anchor="middle" class="b">검사 · 보호 경로 · 모델 · effort</text>
+  <text x="990" y="682" text-anchor="middle" class="s">git_block · 문서 위치</text>
+
+  <!-- arrows -->
+  <path class="ln" d="M600,78 V108"/>
+  <text x="612" y="99" class="l">/evident:* 명령</text>
+
+  <path class="ln" d="M600,245 V358"/>
+  <text x="612" y="306" class="l">절차를 따른다</text>
+
+  <path class="ln" d="M450,380 H343"/>
+  <text x="405" y="373" text-anchor="middle" class="l">입력 패키지</text>
+  <path class="ln" d="M340,402 H447"/>
+  <text x="405" y="418" text-anchor="middle" class="l">변경 · 보고</text>
+
+  <path class="ln" d="M450,478 H343"/>
+  <text x="405" y="471" text-anchor="middle" class="l">리뷰 자료만</text>
+  <path class="ln" d="M340,500 H447"/>
+  <text x="405" y="516" text-anchor="middle" class="l">발견한 결함</text>
+
+  <path class="ln" d="M750,435 H817"/>
+  <text x="784" y="428" text-anchor="middle" class="l">실행</text>
+
+  <path class="ln" d="M600,510 V613"/>
+  <text x="612" y="560" class="l">명세 · 기록 작성</text>
+
+  <path class="ln" d="M838,577 L753,632"/>
+  <text x="772" y="596" text-anchor="end" class="l">결과 파일</text>
+
+  <path class="ln" d="M990,615 V578"/>
+  <text x="1002" y="601" class="l">설정을 읽는다</text>
+
+  <path class="ln" d="M450,657 H363"/>
+  <text x="406" y="650" text-anchor="middle" class="l">검사 요약</text>
+
+  <path class="ln" d="M40,657 H18 V50 H447"/>
+  <text x="235" y="42" text-anchor="middle" class="l">검토하고 병합</text>
+
+  <!-- legend -->
+  <text x="600" y="730" text-anchor="middle" class="s">화살표: 넘겨주는 방향 · 주황 글씨: hook이 미리 막는 것 · 끝났다는 증거는 스크립트가 쓴 파일뿐</text>
+</svg>

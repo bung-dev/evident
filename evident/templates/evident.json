@@ -1,0 +1,47 @@
+{
+  "base_branch": "main",
+  "branch_prefixes": { "S": "feat/", "Q": "fix/", "E": "spike/", "docs": "docs/" },
+  "merge_record": "pr",
+  "services": {
+    "app": {
+      "cwd": ".",
+      "cmd": ["<command that starts the app>"],
+      "env": {},
+      "ready": { "url": "http://localhost:8080/", "timeout_s": 180 }
+    }
+  },
+  "check": [
+    { "name": "unit test", "cwd": ".", "cmd": { "windows": ["<command>.bat"], "posix": ["./<command>"] } },
+    { "name": "e2e", "cwd": "e2e", "cmd": ["npx", "playwright", "test"], "services": ["app"], "timeout_s": 1800 }
+  ],
+  "protected_paths": ["<test folder>/**", "**/*.test.*", "<build config file>"],
+  "forbidden_strings": [".env", "<secret file name>"],
+  "git_block": ["push", "rebase", "reset --hard"],
+  "models": {
+    "claude": ["opus", "sonnet"],
+    "claude_default": "opus",
+    "codex": ["<Codex model ID>"],
+    "codex_default": "<Codex model ID>",
+    "reviewer": "opus"
+  },
+  "effort": {
+    "implementer": "medium",
+    "reviewer": "high"
+  },
+  "code_review_level": "high",
+  "codex": {
+    "usage_stop_percent": 90,
+    "network": true,
+    "writable_roots": [],
+    "env": {}
+  },
+  "docs": {
+    "product": "docs/product.md",
+    "roadmap": "docs/roadmap.md",
+    "glossary": "docs/glossary.md",
+    "adr_dir": "docs/decisions",
+    "security": "docs/security.md",
+    "wiki_human": "docs/wiki/human",
+    "wiki_ai": "docs/wiki/ai"
+  }
+}
