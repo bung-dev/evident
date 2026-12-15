@@ -126,9 +126,8 @@ python evident/examples/demo.py
 
 믿고 쓰기 전에 알아야 할 것을 그대로 적습니다.
 
-- **스크립트 테스트**: 회귀 테스트 81개가 Windows, Python 3.12에서 통과합니다(2026-12-15). macOS와 Linux에서는 아직 돌리지 않았습니다.
+- **스크립트 테스트**: 회귀 테스트 81개가 CI에서 Windows, macOS, Linux와 Python 3.10, 3.12 조합으로 통과합니다(첫 통과 2026-12-15). 같은 작업에서 데모도 함께 돕니다. 한글 경로 테스트 하나는 콘솔이 한글을 표시하지 못하는 환경에서 건너뛰며, 한국어 Windows에서는 통과합니다.
 - **실제 세션에서 확인한 것**(Claude Code 2.1.345, 임시 저장소에 `--plugin-dir`로 불러옴, 비대화형): 플러그인 검증 통과, 메인 세션의 `git -C . push` 차단, 구현 담당 서브에이전트의 `git commit` 차단(커밋이 생기지 않음. 이름을 바꾸기 전 빌드에서 관찰했고, 바꾼 뒤에는 hook에 같은 입력을 직접 넣어 다시 확인), `/evident:init` 실행.
-- **CI**: Windows, macOS, Linux용 GitHub Actions 설정이 저장소에 들어 있습니다. 아직 한 번도 돌지 않았습니다.
 - **아직 하지 않은 것**: GitHub 마켓플레이스에서 설치, 대화형 세션, `/evident:change` → `/evident:build` → `/evident:finish` 전체 실행.
 - **알려진 한계**: hook은 스크립트 안에서 부른 git이나 셸 리다이렉션으로 바꾼 파일을 보지 못합니다. 그래서 `impl_check.py end`가 구현 전후의 저장소를 비교해 최종 판정을 합니다.
 

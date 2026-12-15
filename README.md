@@ -285,19 +285,17 @@ No telemetry. The scripts make no network requests except polling the service UR
 
 I would rather you know this before you rely on it.
 
-- **Script tests**: 81 regression tests pass on Windows with Python 3.12 (2026-12-15). They run the real scripts in temporary git repositories. They have **not** been run on macOS or Linux yet.
+- **Script tests**: 81 regression tests pass in CI on Windows, macOS and Linux, with Python 3.10 and 3.12 (first green run 2026-12-15). They run the real scripts in temporary git repositories, and the demo runs in the same job. One test, a repository path with Korean characters, is skipped where the console code page cannot show it; it passes on a Korean Windows machine.
 - **The plugin in a real session** (Claude Code 2.1.345, 2026-12-15, loaded with `--plugin-dir` into a throwaway repository, non-interactive):
   - `claude plugin validate` passes.
   - The hook blocked `git -C . push` in the main session.
   - The hook blocked a `git commit` attempted inside the implementer subagent, and no commit was created. This was observed before the plugin got its current name; after the rename the subagent declined to attempt the commit at all, so the hook was re-checked by feeding it the same input directly.
   - `/evident:init` ran and set the repository up.
-- **CI**: a GitHub Actions workflow for Windows, macOS and Linux (Python 3.10 and 3.12) is in the repository. It has not run yet.
 - **Not done yet**: installing from a GitHub marketplace, an interactive session, and a full `/evident:change` → `/evident:build` → `/evident:finish` run with these English texts.
 - **Real use**: Evident is the English edition of a workflow I use daily in Korean. That original has been through one real change on a production codebase and through every track in throwaway repositories, including a real Codex call.
 
 ### Roadmap
 
-- Green CI on Windows, macOS and Linux
 - A measured comparison: planted defects caught with and without Evident
 - Marketplace install verified end to end
 
